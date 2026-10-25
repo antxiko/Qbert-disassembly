@@ -74,3 +74,30 @@ run in openMSX (see [In the emulator](IN-THE-EMULATOR.md)): a pattern viewer (`0
 `0x7068`), the VRAM read (`0x4643`), a byte swap (`0x45FD`), three duel
 leftovers (`0x821A`, `0x8275`, `0x833C`) and four more. And a dead loop at
 `0x44A5`: the Game Master stage checked right after being cleared.
+
+## Code shared with other Konami cartridges
+
+This disassembly has been compared, instruction by instruction, with
+every other Konami one in the series. A block counts when the same
+instructions, at least six of them from a label to its `ret` or its
+unconditional jump, are in both cartridges; the addresses are left
+aside, because they change from one cartridge to the next. Of the
+other 57, **49** have at least one block in common with this one;
+these are the ones that share the most:
+
+| Cartridge | Blocks | Instructions | For example (here = there) |
+|---|---:|---:|---|
+| [Yie Ar Kung-Fu II](https://antxiko.github.io/YieArKungFu2-disassembly/) | 22 | 241 | `guion_rle` (0x46A0) |
+| [Penguin Adventure](https://antxiko.github.io/PenguinAdventure-disassembly/) | 20 | 232 | `destapa_una_linea_del_logotipo` (0x494E) = `destapa_una_columna` |
+| [The Goonies](https://antxiko.github.io/Goonies-disassembly/) | 18 | 213 | `guion_rle` (0x46A0) |
+| [Konami's Ping Pong](https://antxiko.github.io/KonamisPingPong-disassembly/) | 18 | 181 | `guion_rle` (0x46A0) = `descomprime` |
+| [Konami's Synthesizer](https://antxiko.github.io/KonamiSynthesizer-disassembly/) | 18 | 195 | `guion_rle` (0x46A0) = `rle_a_vram` |
+| [Konami’s Game Master 2](https://antxiko.github.io/GameMaster2-disassembly/) | 17 | 208 | `lee_cursores_espacio_y_select` (0x472D) = `th_teclas_1` |
+| [Nemesis 2](https://antxiko.github.io/Nemesis2-disassembly/) | 17 | 204 | `destapa_una_linea_del_logotipo` (0x494E) = `logo_aparece` |
+| [Hyper Sports 3](https://antxiko.github.io/HyperSports3-disassembly/) | 16 | 173 | `guion_rle` (0x46A0) = `descomprime_a_vram` |
+| [Metal Gear](https://antxiko.github.io/MetalGear-disassembly/) | 16 | 237 | `pon_el_mezclador` (0x506D) = `mezclador` |
+| [Nemesis / Gradius](https://antxiko.github.io/Nemesis-disassembly/) | 16 | 187 | `pon_el_mezclador` (0x506D) = `pon_la_mezcla` |
+
+The whole matrix, the 58 cartridges against each other, is on
+[The routines](https://antxiko.github.io/MSX-disassembly-database/THE-ROUTINES.html) in the series database, along
+with the method and the program that measures it.
