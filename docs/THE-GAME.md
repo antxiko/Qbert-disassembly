@@ -48,7 +48,7 @@ remaining time is paid at 10 points a second.
 - **Lives**: three. The `P-` counter shows the ones in reserve. There is an
   extra life at 10,000 points, at 60,000, at 110,000… (the threshold goes up 5
   in the high byte of the score, `0x450D`), and a hidden life (see
-  [Findings](FINDINGS.md)).
+  [Findings](CURIOSITIES.html)).
 - **Points**: 300 per finished cube, 100 per object taken, 1,000 if the chaser
   lands on a spinning cube, 10 per second left over and 5,000 for the bonus
   PERFECT.

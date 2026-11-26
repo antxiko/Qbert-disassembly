@@ -1,10 +1,12 @@
-# Hallazgos
+# Curiosidades
+
+## Hallazgos
 
 Cada uno dice de dónde sale: del código, de una tabla de la ROM o de una
 prueba en openMSX. Las pruebas están en `tools/pruebas/` y se cuentan en
-[En el emulador](EN-EL-EMULADOR.md).
+[En el emulador](POR-DENTRO.html).
 
-## Cinco en línea, no la pirámide entera
+### Cinco en línea, no la pirámide entera
 
 La fase no se acaba al acabar todos los cubos sino al tener **cinco acabados
 seguidos** en una fila, columna o diagonal de la cuadrícula de 9 × 9
@@ -19,7 +21,7 @@ dos de la 31 a la 40 y tres de la 41 a la 50 (`0x7391`-`0x73A6`).
 *Probado en openMSX*: con cinco cubos de la fila 4 de la fase 1 marcados como
 acabados, el juego pasa al paso de fase acabada y cobra el tiempo.
 
-## Los cubos ruedan
+### Los cubos ruedan
 
 `0x72C0` son 24 filas de cuatro bytes: el giro en el que se convierte cada uno
 de los 24 al saltarle encima en cada una de las cuatro diagonales. Son los 24
@@ -30,7 +32,7 @@ tabla; lo comprueba `tests/test_juego.py`).
 Un cubo está acabado cuando sus tres caras visibles coinciden con las del
 modelo (`0x722F`), así que para acabar uno hay que planear la ruta de saltos.
 
-## Piedra, papel o tijera
+### Piedra, papel o tijera
 
 En el duelo, si se acaba el tiempo con los mismos cubos, o si caen los dos, se
 juega a JAN-KEN-PON (`0x89C6`): LET'S PLAY JAN-KEN, cada uno elige con su mando
@@ -43,7 +45,7 @@ tiles de la VRAM a la VRAM dándole la vuelta a cada byte.
 
 ![Las tres manos](../imagenes/manos.png)
 
-## La vida escondida
+### La vida escondida
 
 `0x9093` apunta el resultado de los tres últimos saltos: 1 si acabó un cubo, 0
 si lo giró sin acabarlo, 0x40 si cayó en uno ya acabado. Con tres unos
@@ -56,7 +58,7 @@ Q\*bert, cruza, y las vidas pasan de 2 a 3.
 
 ![El objeto de la vida](../imagenes/vida-escondida.png)
 
-## F5 y F1
+### F5 y F1
 
 En la escena 7 se lee la fila 7 del teclado: **F5** pone la puntuación a cero,
 tres vidas y vuelve a la misma fase (`0x4396`). **F1** pausa y quita la pausa,
@@ -65,7 +67,7 @@ pero solo mientras suenan las músicas de la fase (`0x6AA3`).
 *Probado en openMSX*: el CONTINUE vuelve a la partida con la fase 1 y dos vidas
 de reserva; la pausa deja el tiempo quieto hasta el segundo F1.
 
-## La bonificación
+### La bonificación
 
 Tras las fases 3, 6 y 10 de cada decena (`0x79AE`, sobre las unidades de la
 fase menos una) el bit 0 del modo se enciende, se carga el tablero de `0xA7AD`
@@ -78,7 +80,7 @@ PERFECT 5000 POINT.
 *Probado en openMSX*: tras la fase 3 empieza la bonificación. El PERFECT sale
 del código.
 
-## Quince objetos
+### Quince objetos
 
 Los objetos 4 a 18 salen cada uno a su tiempo (`0x7444`: cada 64 cuadros baja
 su espera, y al salir vuelve a 15) sobre uno de los dos cubos de la cima. Lo
@@ -92,14 +94,14 @@ cubo que está girando se cae y da 1.000 puntos (`0x6E99`).
 
 Sale del código; los dibujos, de la ROM.
 
-## La bola verde escribe en la BIOS
+### La bola verde escribe en la BIOS
 
 `0x7763` es `ld hl,000BCh` y luego `0x6E2F` escribe en `(hl)` y `(hl-2)`:
 0x00BC y 0x00BA son la ROM de la BIOS y no pasa nada. El mismo código con
 `0xE2BC` quitaría el objeto 23. Es una suposición razonada: el byte alto se
 perdió.
 
-## El visor de patrones, ejecutado
+### El visor de patrones, ejecutado
 
 `0x6757` pone en cada casilla de la tabla de nombres el byte bajo de su
 dirección: 0, 1, 2… 255, tres veces. Es una herramienta de desarrollo para ver
@@ -112,7 +114,30 @@ restos de pantallas anteriores.
 
 ![El visor sobre la fase 1](../imagenes/visor-fase.png)
 
-## La marca de Konami
+### La marca de Konami
 
 Los diez últimos bytes: el título en katakana al revés
 (キューバート), su longitud, el 0x46 de RC-746 y 0xAA. Nadie los lee.
+
+## Preguntas abiertas
+
+Lo que sale del código pero no se ha jugado, y lo que no está cerrado.
+
+- **Dos y tres líneas.** Que desde la fase 31 hagan falta dos líneas y desde
+  la 41 tres sale de `0x7391`-`0x73A6`; no se ha jugado.
+- **El duelo entero.** El reparto de partidas, el choque entre los dos Q\*bert
+  (`0x7646`) y el piedra-papel-tijera salen del código; la pantalla del PON!
+  está montada desde la ROM pero no cotejada.
+- **La fila de `0xE29C`.** Los seis bichos de colores que se quedan en un cubo
+  de su color pasan a una fila de cinco objetos (19 a 23) y el 23 baja con su
+  color (estado 5, `0x750D`). No se ha visto en pantalla qué dibuja esa fila.
+- **La bola verde y `0x00BC`.** Que el `ld hl,000BCh` de `0x7763` quería ser
+  `0xE2BC` es una suposición: el efecto que tendría no se ha probado.
+- **El PERFECT.** Los 27 cubos de la bonificación y sus 5.000 puntos salen del
+  código.
+- **Los sonidos.** El motor y los datos están leídos enteros, pero no hay una
+  lista de qué es cada uno de los 93 más allá de lo que dice el código que los
+  pide (0x11 la vida extra, 0x17 la música de la fase, 0x47 la fase acabada,
+  0x53 el GAME OVER, 0x56 la pausa, 0x59 el silencio…).
+- **`0xE108`.** La cabecera del Game Master lo da como segundo marcador; el
+  juego no lo lee ni lo escribe fuera del borrado de `0x4475`.

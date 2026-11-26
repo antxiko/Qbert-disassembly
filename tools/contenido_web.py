@@ -78,139 +78,6 @@ PORTADA = {
     ),
 }
 
-HALLAZGOS = {
-    "es": [
-        ("No hay que pintar la pir&aacute;mide: cinco en l&iacute;nea",
-         "<p>Una fase se acaba con <b>cinco cubos acabados seguidos</b> en una "
-         "fila, una columna o una diagonal de la cuadr&iacute;cula de 9 "
-         "&times; 9 (los huecos no cortan la l&iacute;nea). Hace falta una "
-         "l&iacute;nea hasta la fase 30, dos de la 31 a la 40 y tres de la 41 "
-         "a la 50 (<code>0x737D</code>).</p><p>Visto en openMSX: cinco cubos "
-         "marcados en la fila 4 de la fase 1 y la fase se da por acabada, y "
-         "cobra el tiempo a 10 puntos el segundo.</p>"),
-        ("Cada cubo es un dado",
-         "<p>Los cubos no cambian de color: <b>ruedan</b>. Cada uno es uno de "
-         "los 24 giros de un cubo con sus caras pintadas, y al saltarle encima "
-         "rueda hacia donde vas (<code>0x72C0</code>, 24 &times; 4). El modelo "
-         "est&aacute; arriba a la izquierda; un cubo est&aacute; acabado cuando "
-         "ense&ntilde;a las mismas tres caras.</p><p>Medido recorriendo la "
-         "tabla: cualquier giro se alcanza desde cualquier otro en cuatro "
-         "saltos como mucho.</p>"),
-        ("El duelo se desempata a piedra, papel o tijera",
-         "<p>Con dos jugadores se juega <b>a la vez</b>: el segundo, con E, S, "
-         "F, C y CTRL o con el mando 2, y cada uno con su modelo. Gana la "
-         "partida el primero que hace l&iacute;nea; si se acaba el tiempo, el "
-         "que m&aacute;s cubos tiene. Con empate, o si caen los dos, "
-         "<b>JAN-KEN-PON</b>: abajo es papel, izquierda tijera y arriba piedra "
-         "(<code>0x8B2B</code>).</p><p>Las manos salen de la ROM; el duelo "
-         "sale del c&oacute;digo y no lo hemos jugado entero.</p>"),
-        ("Una vida escondida",
-         "<p>Si los <b>tres &uacute;ltimos saltos</b> han acabado un cubo cada "
-         "uno y tienes menos de 8 vidas, sale un objeto a tu altura que cruza "
-         "la pantalla de izquierda a derecha (<code>0x8FDF</code>). Tocarlo da "
-         "una vida.</p><p>Visto en openMSX: el objeto sale, cruza y las vidas "
-         "pasan de 2 a 3.</p>"),
-        ("F5 para seguir, F1 para parar",
-         "<p>En el GAME OVER, <b>F5</b> es el CONTINUE: puntuaci&oacute;n a "
-         "cero, tres vidas y la misma fase (<code>0x4380</code>). <b>F1</b> "
-         "pausa, pero solo mientras suena la m&uacute;sica de la fase "
-         "(<code>0x6AA3</code>).</p><p>Las dos vistas en openMSX.</p>"),
-        ("Quince objetos, y un mo&aacute;i",
-         "<p>Por la pir&aacute;mide caen bolas que hacen cosas: la verde "
-         "congela a todos, la gris los hace huir, la roja da el <b>salto "
-         "largo</b> (dos filas, con el disparo) y pone a Q*bert blanco, la "
-         "amarilla acelera, la tortuga frena y la azul da invencibilidad. "
-         "Matan un encapuchado que te persigue, un mo&aacute;i que baja "
-         "botando y seis bichos de colores que se quedan en los cubos de su "
-         "color (<code>0x7628</code>).</p><p>Sale del c&oacute;digo; los "
-         "dibujos, de la ROM.</p>"),
-        ("La bonificaci&oacute;n: 27 cubos y PERFECT",
-         "<p>Tras las fases 3, 6 y 10 de cada decena llega una fase de "
-         "bonificaci&oacute;n: Q*bert no se mueve, cada diagonal gira el cubo "
-         "que pisa, y al acabarlo pasa al siguiente (<code>0x789D</code>). Al "
-         "final cada cubo acabado vale 100, 200, 300&hellip; y con los 27, "
-         "PERFECT 5000 POINT.</p><p>Visto en openMSX tras la fase 3; el "
-         "PERFECT sale del c&oacute;digo.</p>"),
-        ("Un fallo de Konami: la bola verde escribe en la BIOS",
-         "<p>Al coger la bola verde, <code>0x7763</code> carga "
-         "<code>0x00BC</code> y escribe en <code>0x00BC</code> y "
-         "<code>0x00BA</code>, que son la ROM de la BIOS: no pasa nada. Todo "
-         "indica que iba a <code>0xE2BC</code>, el objeto 23.</p>"),
-        ("Lo que no ejecuta nadie",
-         "<p>Doce trozos de c&oacute;digo que no llama nadie: un visor de "
-         "patrones de desarrollo que llena la pantalla con 0, 1, 2&hellip; "
-         "(<code>0x6757</code>), que hemos ejecutado en una partida y est&aacute; en la galer&iacute;a; copias antiguas de la lectura de teclas y, "
-         "en <code>0x44A5</code>, la fase del Game Master con un bucle que no "
-         "sale nunca, al que no se llega porque la variable se borra justo "
-         "antes. Y al final de la ROM, la marca oculta de Konami: "
-         "&#12461;&#12517;&#12540;&#12496;&#12540;&#12488;, RC-746.</p>"),
-    ],
-    "en": [
-        ("You do not paint the pyramid: five in a row",
-         "<p>A stage is cleared with <b>five finished cubes in a row</b> in a "
-         "row, column or diagonal of the 9 &times; 9 grid (gaps do not break "
-         "the line). One line is needed up to stage 30, two from 31 to 40 and "
-         "three from 41 to 50 (<code>0x737D</code>).</p><p>Seen in openMSX: "
-         "five cubes marked on row 4 of stage 1 and the stage is cleared, and "
-         "the time is paid at 10 points a second.</p>"),
-        ("Every cube is a die",
-         "<p>The cubes do not change colour: they <b>roll</b>. Each one is one "
-         "of the 24 rotations of a cube with painted faces, and jumping on it "
-         "rolls it the way you go (<code>0x72C0</code>, 24 &times; 4). The "
-         "model is at the top left; a cube is finished when it shows the same "
-         "three faces.</p><p>Measured walking the table: any rotation is "
-         "reachable from any other in four jumps at most.</p>"),
-        ("The duel is settled by rock, paper, scissors",
-         "<p>With two players both play <b>at once</b>: the second one with E, "
-         "S, F, C and CTRL or joystick 2, each with their own model. The first "
-         "to make a line wins the set; if time runs out, whoever has more "
-         "cubes. With a tie, or if both fall, <b>JAN-KEN-PON</b>: down is "
-         "paper, left scissors and up rock (<code>0x8B2B</code>).</p><p>The "
-         "hands come from the ROM; the duel comes from the code and has not "
-         "been played through.</p>"),
-        ("A hidden life",
-         "<p>If your <b>last three jumps</b> each finished a cube and you have "
-         "fewer than 8 lives, an object appears at your height and crosses the "
-         "screen from left to right (<code>0x8FDF</code>). Touching it gives a "
-         "life.</p><p>Seen in openMSX: the object appears, crosses and the "
-         "lives go from 2 to 3.</p>"),
-        ("F5 to go on, F1 to stop",
-         "<p>At GAME OVER, <b>F5</b> is the CONTINUE: score to zero, three "
-         "lives and the same stage (<code>0x4380</code>). <b>F1</b> pauses, but "
-         "only while the stage music is playing (<code>0x6AA3</code>).</p><p>"
-         "Both seen in openMSX.</p>"),
-        ("Fifteen objects, and a moai",
-         "<p>Balls that do things fall down the pyramid: the green one freezes "
-         "everyone, the grey one makes them run away, the red one gives the "
-         "<b>long jump</b> (two rows, with the trigger) and turns Q*bert white, "
-         "the yellow one speeds you up, the turtle slows you down and the "
-         "blue one makes you invincible. A hooded one that chases you, a moai "
-         "that bounces down and six coloured creatures that stay on cubes of "
-         "their colour are the ones that kill (<code>0x7628</code>).</p><p>It "
-         "comes from the code; the drawings, from the ROM.</p>"),
-        ("The bonus stage: 27 cubes and PERFECT",
-         "<p>After stages 3, 6 and 10 of every ten comes a bonus stage: "
-         "Q*bert does not move, each diagonal rotates the cube he stands on, "
-         "and when it is finished he moves on to the next (<code>0x789D</code>)."
-         " At the end each finished cube is worth 100, 200, 300&hellip; and "
-         "with all 27, PERFECT 5000 POINT.</p><p>Seen in openMSX after stage "
-         "3; the PERFECT comes from the code.</p>"),
-        ("A Konami slip: the green ball writes into the BIOS",
-         "<p>When you take the green ball, <code>0x7763</code> loads "
-         "<code>0x00BC</code> and writes to <code>0x00BC</code> and "
-         "<code>0x00BA</code>, which are the BIOS ROM: nothing happens. "
-         "Everything points to it being meant for <code>0xE2BC</code>, object "
-         "23.</p>"),
-        ("What nobody runs",
-         "<p>Twelve pieces of code nobody calls: a development pattern viewer "
-         "that fills the screen with 0, 1, 2&hellip; (<code>0x6757</code>), which we ran in a game and is in the gallery; "
-         "old copies of the key reading and, at <code>0x44A5</code>, the Game "
-         "Master stage with a loop that never exits, never reached because "
-         "the variable is cleared just before. And at the end of the ROM, "
-         "Konami's hidden mark: "
-         "&#12461;&#12517;&#12540;&#12496;&#12540;&#12488;, RC-746.</p>"),
-    ],
-}
 
 # La cabecera: el rotulo del titulo, dibujado desde la ROM (tools/imagenes.py)
 LOGOTIPO = "rotulo.png"
@@ -318,3 +185,45 @@ GALERIA = [
      "The Konami logo uncovered line by line at power-on (<code>0x4982</code>,"
      " <code>0x494E</code>). Checked: 0 differences."),
 ]
+ESTILO = '\n:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;\n  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}\n@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;\n  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}\n:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;\n  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}\n:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;\n  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;\n  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}\n.w{max-width:1120px;margin:0 auto}\n.n{max-width:68ch}\nh1,h2,h3,h4{font-weight:400;text-wrap:balance}\na{color:var(--cyan)}\nimg{image-rendering:pixelated;max-width:100%;height:auto;display:block}\nheader.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;\n  padding:4rem 0 2rem;text-align:center}\nheader.top img{width:min(100%,642px)}\n.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}\n.claim b{color:var(--tinta);font-weight:400}\n.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;\n  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);\n  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}\n.ficha b{color:var(--rojo);font-weight:400}\nnav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;\n  font-size:12px;letter-spacing:.08em;text-transform:uppercase}\nnav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}\nnav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}\nnav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);\n  margin-bottom:1rem}\nsection{margin-top:4.5rem;scroll-margin-top:1rem}\nsection>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;\n  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}\n.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);\n  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}\n.cifra{background:var(--panel);padding:1.1rem}\n.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;\n  font-variant-numeric:tabular-nums;line-height:1.2}\n.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}\n.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}\n.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}\n.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}\n.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}\n.hall p{margin:0 0 1rem}\npre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;\n  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}\n.par{display:grid;gap:1.25rem;grid-template-columns:1fr}\n@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}\n.par figure{margin:0}\ntable{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;\n  overflow-x:auto}\nth,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}\nth{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}\ntd.num{font-variant-numeric:tabular-nums;color:var(--oro)}\n.nivel{margin-top:2rem}\n.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}\n.nivel em{color:var(--cyan);font-style:normal}\n.sep{color:var(--suave);margin:0 .6rem}\n.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}\n.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}\n.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;\n  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}\n.dir{font-variant-numeric:tabular-nums;color:var(--verde)}\nfooter{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);\n  color:var(--suave);font-size:12px}\n\n/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un\n   100% mal leido hace mas dano que no ponerlo. */\n.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;\n  padding:1rem 1.2rem;max-width:900px;border-radius:4px}\n.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}\n.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));\n  gap:1.5rem;margin:1.5rem 0}\n.galeria figure{margin:0}\n.galeria img{width:100%;height:auto;image-rendering:pixelated;\n  border:1px solid var(--linea);border-radius:3px}\n.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}\naudio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}\n'
+
+EDITOR = 'Konami'
+
+# La portada: las cifras y el pie tal como estaban
+for _i, _c in {'es': ([('100 %', 'del binario explicado'), ('788', 'rutinas con nombre'), ('78,1 %', 'del listado comentado'), ('11.743', 'bytes de código'), ('21.025', 'bytes de datos'), ('0', 'bytes sin identificar')], 'El cartucho en cifras', 'Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Konami, y la imagen del cartucho no se distribuye.'), 'en': ([('100%', 'of the binary explained'), ('788', 'named routines'), ('78.1%', 'of the listing commented'), ('11,743', 'bytes of code'), ('21,025', 'bytes of data'), ('0', 'bytes unidentified')], 'The cartridge in numbers', 'This is documentation and preservation work: the code and artwork still belong to their authors and to Konami, and the cartridge image is not distributed.')}.items():
+    PORTADA[_i]["cifras"] = _c[0]
+    PORTADA[_i]["h_num"] = _c[1]
+    PORTADA[_i]["pie_leg"] = _c[2]
+
+PAGINAS = [
+    [('THE-GAME.html', 'EL-JUEGO.html', 'The game', 'El juego',
+      'what the game is and how it plays',
+      'qu&eacute; es el juego y c&oacute;mo se juega'),
+     ('THE-PICTURES.html', 'LAS-IMAGENES.html', 'What the cartridge draws', 'Lo que el cartucho dibuja',
+      'every picture drawn from the ROM, with its caption',
+      'todas las im&aacute;genes dibujadas desde la ROM, con su pie'),
+     ('THE-MUSIC.html', 'LA-MUSICA.html', 'The music', 'La m&#250;sica',
+      'the tunes, from its own sound engine',
+      'las m&uacute;sicas, de su propio motor de sonido')],
+    [('CURIOSITIES.html', 'CURIOSIDADES.html', 'Curiosities', 'Curiosidades',
+      'what turned up when taking it apart, and what is still open',
+      'lo que apareci&oacute; al desmontarlo y lo que queda abierto')],
+    [('UNDER-THE-HOOD.html', 'POR-DENTRO.html', 'Under the hood', 'Por dentro',
+      'getting started, the cartridge, the code and the emulator',
+      'empezar, el cartucho, el c&oacute;digo y el emulador')],
+]
+
+VIEJAS = {
+    'FINDINGS.html': 'CURIOSITIES.html',
+    'HALLAZGOS.html': 'CURIOSIDADES.html',
+    'GETTING-STARTED.html': 'UNDER-THE-HOOD.html',
+    'EMPEZAR.html': 'POR-DENTRO.html',
+    'IN-THE-EMULATOR.html': 'UNDER-THE-HOOD.html',
+    'EN-EL-EMULADOR.html': 'POR-DENTRO.html',
+    'OPEN-QUESTIONS.html': 'CURIOSITIES.html',
+    'PREGUNTAS-ABIERTAS.html': 'CURIOSIDADES.html',
+    'THE-CARTRIDGE.html': 'UNDER-THE-HOOD.html',
+    'EL-CARTUCHO.html': 'POR-DENTRO.html',
+    'THE-CODE.html': 'UNDER-THE-HOOD.html',
+    'EL-CODIGO.html': 'POR-DENTRO.html',
+}

@@ -50,7 +50,7 @@ sobra se cobra a 10 puntos por segundo.
 - **Las vidas**: tres. El marcador `P-` enseña las de reserva. Hay vida extra a
   los 10.000 puntos, a los 60.000, a los 110.000… (el umbral sube 5 en el byte
   alto de la puntuación, `0x450D`), y una vida escondida (ver
-  [Hallazgos](HALLAZGOS.md)).
+  [Hallazgos](CURIOSIDADES.html)).
 - **Los puntos**: 300 por cubo acabado, 100 por cada objeto que se coge, 1.000
   si el que persigue cae en un cubo que está girando, 10 por segundo que sobra
   y 5.000 por el PERFECT de la bonificación.

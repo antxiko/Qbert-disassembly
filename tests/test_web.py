@@ -36,6 +36,8 @@ CITAS_LEGITIMAS = {
     "EL-CODIGO.md": (("armazón",), ("Goonies", "Yie Ar Kung-Fu")),
     "THE-CODE.md": (("framework",), ("Goonies", "Yie Ar Kung-Fu")),
 }
+CITAS_LEGITIMAS["UNDER-THE-HOOD.md"] = CITAS_LEGITIMAS["THE-CODE.md"]
+CITAS_LEGITIMAS["POR-DENTRO.md"] = CITAS_LEGITIMAS["EL-CODIGO.md"]
 CITAS_LEGITIMAS["EL-CODIGO.html"] = CITAS_LEGITIMAS["EL-CODIGO.md"]
 CITAS_LEGITIMAS["THE-CODE.html"] = CITAS_LEGITIMAS["THE-CODE.md"]
 
